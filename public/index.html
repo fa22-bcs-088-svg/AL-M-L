@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Mubarak Leather | From Raw to Refined</title>
+    <meta name="description"
+        content="Premium handcrafted leather goods - shoes, jackets, coats, and bags. From our tannery to your doorstep.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.0/lucide.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --leather-dark: #1a120b;
+            --leather-brown: #3c2a21;
+            --leather-tan: #d5c4a1;
+            --leather-camel: #c4a77d;
+            --leather-gold: #b78846;
+            --leather-cream: #f5f0e8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0806;
+            color: #e8e0d5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .brand-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Leather texture gradient */
+        .leather-hero {
+            background:
+                linear-gradient(135deg, rgba(26, 18, 11, 0.95) 0%, rgba(10, 8, 6, 0.98) 100%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(183, 136, 70, 0.15);
+        }
+
+        input,
+        textarea,
+        select {
+            background: rgba(26, 18, 11, 0.8) !important;
+            border: 1px solid rgba(196, 167, 125, 0.2) !important;
+            color: #e8e0d5 !important;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--leather-gold) !important;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(183, 136, 70, 0.1);
+        }
+
+        .size-chip {
+            border: 1px solid rgba(196, 167, 125, 0.3);
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+        }
+
+        .size-chip:hover {
+            border-color: var(--leather-camel);
+            background: rgba(196, 167, 125, 0.1);
+        }
+
+        .size-chip.active {
+            background: var(--leather-gold);
+            border-color: var(--leather-gold);
+            color: #0a0806;
+        }
+
+        /* Category tabs */
+        .category-tab {
+            position: relative;
+            padding: 12px 24px;
+            font-size: 12px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .category-tab:hover {
+            color: var(--leather-camel);
+        }
+
+        .category-tab.active {
+            color: var(--leather-gold);
+            border-color: rgba(183, 136, 70, 0.3);
+            background: rgba(183, 136, 70, 0.05);
+        }
+
+        .category-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: var(--leather-gold);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0806;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--leather-brown);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--leather-camel);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        /* Decorative elements */
+        .leather-stitch {
+            background-image: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 8px,
+                    rgba(196, 167, 125, 0.3) 8px,
+                    rgba(196, 167, 125, 0.3) 10px);
+        }
+
+        /* Button styles */
+        .btn-leather {
+            background: linear-gradient(135deg, var(--leather-gold), #9a6f38);
+            color: #0a0806;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-leather:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(183, 136, 70, 0.3);
+        }
+
+        .btn-leather:disabled {
+            opacity: 0.6;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        /* Product card image overlay */
+        .product-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 8, 6, 0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card-hover:hover .product-image-overlay {
+            opacity: 1;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#0a0806]/90 backdrop-blur-md border-b border-[#c4a77d]/10 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <a href="#home" class="text-2xl brand-font font-bold text-[#c4a77d] tracking-wide">AL MUBARAK</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-10 text-xs uppercase tracking-[0.2em]">
+                <a href="#home" class="hover:text-[#c4a77d] transition">Home</a>
+                <a href="#collections" class="hover:text-[#c4a77d] transition">Collections</a>
+                <a href="#shop" class="hover:text-[#c4a77d] transition">Shop</a>
+                <a href="#about" class="hover:text-[#c4a77d] transition">About</a>
+            </div>
+            <button onclick="toggleCart()" class="relative p-2 group">
+                <i data-lucide="shopping-cart" class="w-5 h-5 group-hover:text-[#c4a77d] transition"></i>
+                <span id="cart-count"
+                    class="absolute -top-1 -right-1 bg-[#b78846] text-[#0a0806] text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="mobile-menu fixed top-0 left-0 w-64 h-full bg-[#0a0806] z-[55] border-r border-[#c4a77d]/10 p-6 pt-20">
+        <button onclick="toggleMobileMenu()" class="absolute top-4 right-4">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div class="flex flex-col space-y-6 text-sm uppercase tracking-widest">
+            <a href="#home" onclick="toggleMobileMenu()" class="hover:text-[#c4a77d] transition">Home</a>
+            <a href="#collections" onclick="toggleMobileMenu()" class="hover:text-[#c4a77d] transition">Collections</a>
+            <a href="#shop" onclick="toggleMobileMenu()" class="hover:text-[#c4a77d] transition">Shop</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="hover:text-[#c4a77d] transition">About</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home"
+        class="min-h-screen flex items-center justify-center text-center px-4 leather-hero relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 left-0 w-px h-full leather-stitch opacity-30"></div>
+        <div class="absolute top-0 right-0 w-px h-full leather-stitch opacity-30"></div>
+        <div class="absolute top-20 left-10 w-32 h-32 rounded-full bg-[#b78846]/5 blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-[#c4a77d]/5 blur-3xl"></div>
+
+        <div class="max-w-4xl pt-20 relative z-10">
+            <p class="text-[#c4a77d]/60 text-xs uppercase tracking-[0.3em] mb-6 animate-fade-in-up">Est. 1985 • Master
+                Craftsmen</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl mb-8 font-medium tracking-tight animate-fade-in-up"
+                style="animation-delay: 0.1s">
+                Crafted for<br>
+                <span class="text-[#c4a77d]">Excellence</span>
+            </h1>
+            <p class="text-[#a09080] text-lg md:text-xl mb-12 max-w-2xl mx-auto animate-fade-in-up"
+                style="animation-delay: 0.2s">
+                From our tannery to your wardrobe. Premium leather goods handcrafted with generations of expertise.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up"
+                style="animation-delay: 0.3s">
+                <a href="#shop" class="btn-leather px-10 py-4 text-sm">Explore Collection</a>
+                <a href="#about"
+                    class="px-10 py-4 text-sm uppercase tracking-widest border border-[#c4a77d]/30 hover:bg-[#c4a77d]/10 transition">Our
+                    Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Preview -->
+    <section id="collections" class="py-24 px-6 bg-[#0d0a07]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-[#c4a77d]/60 text-xs uppercase tracking-[0.3em] mb-4">Our Categories</p>
+                <h2 class="text-4xl md:text-5xl font-medium">The Collections</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Shoes -->
+                <div onclick="filterCategory('SHOES')"
+                    class="group cursor-pointer relative overflow-hidden rounded-lg aspect-[3/4] bg-[#1a120b]">
+                    <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=400&q=80"
+                        class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0806] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="text-2xl brand-font mb-2">Shoes</h3>
+                        <p class="text-[#a09080] text-sm">Oxford, Loafers & Boots</p>
+                    </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition">
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-[#c4a77d]"></i>
+                    </div>
+                </div>
+
+                <!-- Jackets -->
+                <div onclick="filterCategory('JACKETS')"
+                    class="group cursor-pointer relative overflow-hidden rounded-lg aspect-[3/4] bg-[#1a120b]">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80"
+                        class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0806] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="text-2xl brand-font mb-2">Jackets</h3>
+                        <p class="text-[#a09080] text-sm">Biker & Bomber Styles</p>
+                    </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition">
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-[#c4a77d]"></i>
+                    </div>
+                </div>
+
+                <!-- Coats -->
+                <div onclick="filterCategory('COATS')"
+                    class="group cursor-pointer relative overflow-hidden rounded-lg aspect-[3/4] bg-[#1a120b]">
+                    <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=400&q=80"
+                        class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0806] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="text-2xl brand-font mb-2">Coats</h3>
+                        <p class="text-[#a09080] text-sm">Long & Trench Styles</p>
+                    </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition">
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-[#c4a77d]"></i>
+                    </div>
+                </div>
+
+                <!-- Bags -->
+                <div onclick="filterCategory('BAGS')"
+                    class="group cursor-pointer relative overflow-hidden rounded-lg aspect-[3/4] bg-[#1a120b]">
+                    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80"
+                        class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0806] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="text-2xl brand-font mb-2">Bags</h3>
+                        <p class="text-[#a09080] text-sm">Briefcases & Duffels</p>
+                    </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition">
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-[#c4a77d]"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="py-24 px-6 bg-[#0a0806]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="text-[#c4a77d]/60 text-xs uppercase tracking-[0.3em] mb-4">Premium Selection</p>
+                <h2 class="text-4xl md:text-5xl font-medium mb-8">Shop All</h2>
+
+                <!-- Category Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 mb-8">
+                    <button onclick="filterCategory('ALL')" class="category-tab active" data-category="ALL">All</button>
+                    <button onclick="filterCategory('SHOES')" class="category-tab" data-category="SHOES">Shoes</button>
+                    <button onclick="filterCategory('JACKETS')" class="category-tab"
+                        data-category="JACKETS">Jackets</button>
+                    <button onclick="filterCategory('COATS')" class="category-tab" data-category="COATS">Coats</button>
+                    <button onclick="filterCategory('BAGS')" class="category-tab" data-category="BAGS">Bags</button>
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 bg-[#0d0a07]">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <p class="text-[#c4a77d]/60 text-xs uppercase tracking-[0.3em] mb-4">Our Heritage</p>
+                    <h2 class="text-4xl md:text-5xl font-medium mb-8">Three Generations of<br><span
+                            class="text-[#c4a77d]">Craftsmanship</span></h2>
+                    <p class="text-[#a09080] mb-6 leading-relaxed">
+                        Since 1985, Al Mubarak Leather has been at the forefront of premium leather craftsmanship.
+                        What began as a small tannery has evolved into a distinguished name synonymous with quality,
+                        durability, and timeless style.
+                    </p>
+                    <p class="text-[#a09080] mb-8 leading-relaxed">
+                        Every piece in our collection tells a story of dedication—from selecting the finest hides
+                        to the final stitch, each product is a testament to our unwavering commitment to excellence.
+                    </p>
+                    <div class="grid grid-cols-3 gap-8">
+                        <div>
+                            <p class="text-3xl brand-font text-[#c4a77d]">38+</p>
+                            <p class="text-xs text-[#a09080] uppercase tracking-wider">Years</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl brand-font text-[#c4a77d]">15K+</p>
+                            <p class="text-xs text-[#a09080] uppercase tracking-wider">Products</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl brand-font text-[#c4a77d]">50+</p>
+                            <p class="text-xs text-[#a09080] uppercase tracking-wider">Countries</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+                        class="rounded-lg shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-[#1a120b] p-6 rounded-lg border border-[#c4a77d]/10">
+                        <p class="text-[#c4a77d] brand-font text-2xl">100%</p>
+                        <p class="text-xs uppercase tracking-wider text-[#a09080]">Genuine Leather</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-6 bg-[#0a0806] border-t border-[#c4a77d]/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <h3 class="text-2xl brand-font text-[#c4a77d] mb-4">AL MUBARAK</h3>
+                    <p class="text-[#a09080] text-sm">Premium leather goods crafted with passion and expertise since
+                        1985.</p>
+                </div>
+                <div>
+                    <h4 class="text-sm uppercase tracking-widest mb-4">Collections</h4>
+                    <ul class="space-y-2 text-[#a09080] text-sm">
+                        <li><a href="#" onclick="filterCategory('SHOES')"
+                                class="hover:text-[#c4a77d] transition">Shoes</a></li>
+                        <li><a href="#" onclick="filterCategory('JACKETS')"
+                                class="hover:text-[#c4a77d] transition">Jackets</a></li>
+                        <li><a href="#" onclick="filterCategory('COATS')"
+                                class="hover:text-[#c4a77d] transition">Coats</a></li>
+                        <li><a href="#" onclick="filterCategory('BAGS')"
+                                class="hover:text-[#c4a77d] transition">Bags</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm uppercase tracking-widest mb-4">Support</h4>
+                    <ul class="space-y-2 text-[#a09080] text-sm">
+                        <li><a href="#" class="hover:text-[#c4a77d] transition">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-[#c4a77d] transition">Shipping</a></li>
+                        <li><a href="#" class="hover:text-[#c4a77d] transition">Returns</a></li>
+                        <li><a href="#" class="hover:text-[#c4a77d] transition">Care Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm uppercase tracking-widest mb-4">Contact</h4>
+                    <ul class="space-y-2 text-[#a09080] text-sm">
+                        <li>info@almubarakleather.com</li>
+                        <li>+1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-[#c4a77d]/10 pt-8 text-center text-[#a09080] text-sm">
+                <p>&copy; 2024 Al Mubarak Leather. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/60 z-[55] hidden"></div>
+    <div id="cart-sidebar"
+        class="fixed top-0 right-0 w-full md:w-[420px] h-full bg-[#0d0a07] z-[60] transform translate-x-full transition-transform duration-300 border-l border-[#c4a77d]/10 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8 pb-4 border-b border-[#c4a77d]/10">
+                <h2 class="text-2xl brand-font">Your Bag</h2>
+                <button onclick="toggleCart()" class="p-2 hover:bg-[#c4a77d]/10 rounded-full transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="cart-items" class="space-y-4 mb-8"></div>
+            <div id="cart-empty" class="text-center py-12 text-[#a09080]">
+                <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto mb-4 opacity-30"></i>
+                <p>Your bag is empty</p>
+            </div>
+            <div id="checkout-form" class="hidden space-y-4 border-t border-[#c4a77d]/10 pt-6">
+                <h3 class="text-lg brand-font mb-4">Shipping Details</h3>
+                <input type="text" id="custName" placeholder="Full Name" class="w-full p-4 text-sm rounded-lg">
+                <input type="email" id="custEmail" placeholder="Email Address" class="w-full p-4 text-sm rounded-lg">
+                <input type="tel" id="custPhone" placeholder="Phone Number" class="w-full p-4 text-sm rounded-lg">
+                <textarea id="custAddress" placeholder="Complete Shipping Address"
+                    class="w-full p-4 text-sm rounded-lg h-24 resize-none"></textarea>
+                <div class="flex justify-between items-center py-4 border-t border-[#c4a77d]/10">
+                    <span class="text-[#a09080]">Total</span>
+                    <span id="cart-total" class="text-2xl brand-font text-[#c4a77d]">$0.00</span>
+                </div>
+                <button onclick="submitOrder()" id="submit-btn" class="w-full btn-leather py-4 text-sm rounded-lg">
+                    Confirm Order (COD)
+                </button>
+                <p class="text-xs text-[#a09080] text-center">Cash on Delivery • Free Shipping</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div onclick="closeModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div
+            class="bg-[#0d0a07] w-full max-w-lg p-8 rounded-xl relative border border-[#c4a77d]/10 z-10 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()"
+                class="absolute top-4 right-4 p-2 hover:bg-[#c4a77d]/10 rounded-full transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <img id="modal-img" class="w-full h-72 object-cover mb-6 rounded-lg">
+            <p id="modal-category" class="text-[#c4a77d]/60 text-xs uppercase tracking-[0.2em] mb-2"></p>
+            <h2 id="modal-name" class="text-2xl brand-font mb-2"></h2>
+            <p id="modal-desc" class="text-[#a09080] text-sm mb-4"></p>
+            <p id="modal-price" class="text-2xl text-[#c4a77d] brand-font mb-6"></p>
+            <div class="mb-6">
+                <p class="text-xs uppercase tracking-widest text-[#a09080] mb-3">Select Size</p>
+                <div id="size-options" class="flex flex-wrap gap-2"></div>
+            </div>
+            <button onclick="confirmAddToBag()" class="w-full btn-leather py-4 text-sm rounded-lg">Add to Bag</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let allProducts = [];
+        let currentProduct = null;
+        let selectedSize = null;
+        let currentCategory = 'ALL';
+
+        // Dummy products data (used when API fails or as fallback)
+        const dummyProducts = [
+            // SHOES
+            { _id: 's1', name: 'Oxford Classic', category: 'SHOES', price: 285, image: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500&q=80', desc: 'Timeless Oxford shoes in rich cognac leather, handstitched with Goodyear welt construction.' },
+            { _id: 's2', name: 'Chelsea Boots', category: 'SHOES', price: 325, image: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=500&q=80', desc: 'Sleek Chelsea boots in burnished brown, featuring elastic side panels and premium calfskin.' },
+            { _id: 's3', name: 'Penny Loafers', category: 'SHOES', price: 245, image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=500&q=80', desc: 'Classic penny loafers in hand-polished tan leather, perfect for casual elegance.' },
+            { _id: 's4', name: 'Brogue Wingtips', category: 'SHOES', price: 295, image: 'https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?w=500&q=80', desc: 'Full brogue wingtips with intricate perforations, crafted from vintage-look leather.' },
+            { _id: 's5', name: 'Desert Boots', category: 'SHOES', price: 265, image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&q=80', desc: 'Casual desert boots in soft suede leather with crepe rubber sole.' },
+            { _id: 's6', name: 'Monk Strap', category: 'SHOES', price: 310, image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=500&q=80', desc: 'Double monk strap shoes in deep burgundy, featuring hand-burnished finish.' },
+
+            // JACKETS
+            { _id: 'j1', name: 'Classic Biker', category: 'JACKETS', price: 495, image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80', desc: 'Iconic biker jacket in supple lambskin with asymmetric zip and quilted shoulders.' },
+            { _id: 'j2', name: 'Bomber Heritage', category: 'JACKETS', price: 445, image: 'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=500&q=80', desc: 'Vintage-inspired bomber with ribbed cuffs and collar, crafted from premium nappa leather.' },
+            { _id: 'j3', name: 'Café Racer', category: 'JACKETS', price: 475, image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&q=80', desc: 'Minimalist café racer style with snap collar and clean lines in jet black.' },
+            { _id: 'j4', name: 'Suede Trucker', category: 'JACKETS', price: 395, image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80', desc: 'Authentic trucker jacket in buttery suede with classic chest pockets.' },
+            { _id: 'j5', name: 'Aviator Flight', category: 'JACKETS', price: 525, image: 'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?w=500&q=80', desc: 'Shearling-lined aviator jacket with distressed leather and fur collar.' },
+            { _id: 'j6', name: 'Moto Cruiser', category: 'JACKETS', price: 465, image: 'https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=500&q=80', desc: 'Relaxed moto jacket with armor-ready design in aged brown leather.' },
+
+            // COATS
+            { _id: 'c1', name: 'Long Trench', category: 'COATS', price: 695, image: 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=500&q=80', desc: 'Elegant full-length trench coat in smooth calfskin with belted waist.' },
+            { _id: 'c2', name: 'Car Coat', category: 'COATS', price: 595, image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&q=80', desc: 'Mid-length car coat in rich mahogany leather with satin lining.' },
+            { _id: 'c3', name: 'Overcoat Premium', category: 'COATS', price: 745, image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&q=80', desc: 'Luxurious overcoat in Italian lambskin with peak lapels and deep pockets.' },
+            { _id: 'c4', name: 'Military Leather', category: 'COATS', price: 625, image: 'https://images.unsplash.com/photo-1548126032-079a0fb0099d?w=500&q=80', desc: 'Military-inspired double-breasted coat with brass buttons and epaulettes.' },
+
+            // BAGS
+            { _id: 'b1', name: 'Executive Briefcase', category: 'BAGS', price: 385, image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80', desc: 'Professional briefcase in full-grain leather with laptop compartment and brass hardware.' },
+            { _id: 'b2', name: 'Weekender Duffel', category: 'BAGS', price: 425, image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80', desc: 'Spacious weekender with shoe compartment and adjustable canvas strap.' },
+            { _id: 'b3', name: 'Messenger Classic', category: 'BAGS', price: 295, image: 'https://images.unsplash.com/photo-1473188588951-666fce8e7c68?w=500&q=80', desc: 'Vintage messenger bag with magnetic closure and multiple organizer pockets.' },
+            { _id: 'b4', name: 'Backpack Urban', category: 'BAGS', price: 345, image: 'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=500&q=80', desc: 'Modern leather backpack with padded straps and secure zip compartments.' },
+            { _id: 'b5', name: 'Doctor Bag', category: 'BAGS', price: 465, image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80', desc: 'Classic doctor bag with frame opening and brass lock closure.' },
+            { _id: 'b6', name: 'Tote Minimalist', category: 'BAGS', price: 275, image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&q=80', desc: 'Clean-lined tote in pebbled leather with leather-wrapped handles.' }
+        ];
+
+        async function init() {
+            try {
+                const res = await fetch('/api/products');
+                const data = await res.json();
+                allProducts = data.length > 0 ? data : dummyProducts;
+            } catch (e) {
+                console.log("Using local product catalog");
+                allProducts = dummyProducts;
+            }
+            renderProducts();
+            lucide.createIcons();
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+
+            // Update active tab
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.category === category);
+            });
+
+            // Scroll to shop section
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+
+            // Render filtered products
+            setTimeout(renderProducts, 300);
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const filtered = currentCategory === 'ALL'
+                ? allProducts
+                : allProducts.filter(p => p.category === currentCategory);
+
+            grid.innerHTML = filtered.map((p, index) => `
+                <div class="bg-[#0d0a07] border border-[#c4a77d]/10 card-hover overflow-hidden rounded-lg cursor-pointer group animate-fade-in-up" 
+                     style="animation-delay: ${index * 0.05}s"
+                     onclick="openProduct('${p._id}')">
+                    <div class="relative overflow-hidden">
+                        <img src="${p.image}" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500" alt="${p.name}">
+                        <div class="product-image-overlay flex items-end justify-center pb-6">
+                            <span class="text-xs uppercase tracking-widest text-[#c4a77d]">Quick View</span>
+                        </div>
+                        <span class="absolute top-4 left-4 bg-[#0a0806]/80 px-3 py-1 text-[10px] uppercase tracking-widest text-[#c4a77d]/80 backdrop-blur-sm rounded">
+                            ${p.category}
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg brand-font mb-1">${p.name}</h3>
+                        <p class="text-[#c4a77d] brand-font text-xl">$${p.price}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function openProduct(id) {
+            currentProduct = allProducts.find(p => p._id === id);
+            if (!currentProduct) return;
+
+            document.getElementById('modal-img').src = currentProduct.image;
+            document.getElementById('modal-category').innerText = currentProduct.category;
+            document.getElementById('modal-name').innerText = currentProduct.name;
+            document.getElementById('modal-desc').innerText = currentProduct.desc || '';
+            document.getElementById('modal-price').innerText = `$${currentProduct.price}`;
+
+            // Size options based on category
+            let sizes;
+            switch (currentProduct.category) {
+                case 'SHOES':
+                    sizes = ['40', '41', '42', '43', '44', '45'];
+                    break;
+                case 'BAGS':
+                    sizes = ['ONE SIZE'];
+                    break;
+                default: // JACKETS, COATS
+                    sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+            }
+
+            document.getElementById('size-options').innerHTML = sizes.map(s => `
+                <div class="size-chip rounded" onclick="setSize(this, '${s}')">${s}</div>
+            `).join('');
+
+            selectedSize = null;
+            document.getElementById('product-modal').classList.remove('hidden');
+            document.getElementById('product-modal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function setSize(el, s) {
+            document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            selectedSize = s;
+        }
+
+        function confirmAddToBag() {
+            if (!selectedSize) return alert("Please select a size");
+
+            const existingItem = cart.find(item => item._id === currentProduct._id && item.size === selectedSize);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...currentProduct, size: selectedSize, quantity: 1 });
+            }
+
+            updateCart();
+            closeModal();
+            toggleCart();
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+            document.getElementById('product-modal').classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            const isOpen = !sidebar.classList.contains('translate-x-full');
+
+            if (isOpen) {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            } else {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+        }
+
+        function updateCart() {
+            // Count total items (sum of quantities)
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = totalItems;
+
+            const container = document.getElementById('cart-items');
+            const emptyMsg = document.getElementById('cart-empty');
+
+            if (cart.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                container.innerHTML = '';
+            } else {
+                emptyMsg.classList.add('hidden');
+                container.innerHTML = cart.map((item, i) => `
+                    <div class="flex gap-4 pb-4 border-b border-[#c4a77d]/10">
+                        <img src="${item.image}" class="w-20 h-20 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <p class="text-xs text-[#c4a77d]/60 uppercase tracking-wider">${item.category}</p>
+                            <p class="font-medium mb-1">${item.name}</p>
+                            <p class="text-xs text-[#a09080]">Size: ${item.size}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <span class="text-xs text-[#c4a77d] border border-[#c4a77d]/30 px-2 py-0.5 rounded">Qty: ${item.quantity}</span>
+                            </div>
+                        </div>
+                        <div class="text-right flex flex-col justify-between">
+                            <p class="text-[#c4a77d] brand-font mb-2">$${(item.price * item.quantity).toFixed(2)}</p>
+                            <button onclick="removeFromCart(${i})" class="text-[#a09080] hover:text-red-400 transition ml-auto">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((s, i) => s + (i.price * i.quantity), 0);
+            document.getElementById('cart-total').innerText = `$${total.toFixed(2)}`;
+            document.getElementById('checkout-form').classList.toggle('hidden', cart.length === 0);
+            lucide.createIcons();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        async function submitOrder() {
+            const data = {
+                customerName: document.getElementById('custName').value,
+                customerEmail: document.getElementById('custEmail').value,
+                customerPhone: document.getElementById('custPhone').value,
+                shippingAddress: document.getElementById('custAddress').value,
+                items: cart,
+                totalAmount: cart.reduce((s, i) => s + (i.price * i.quantity), 0)
+            };
+
+            if (!data.customerName || !data.customerEmail || !data.customerPhone || !data.shippingAddress) {
+                return alert("Please fill in all shipping details.");
+            }
+
+            if (!data.customerEmail.includes('@')) {
+                return alert("Please provide a valid email address.");
+            }
+
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.innerText = "PROCESSING...";
+
+            try {
+                const response = await fetch('/api/checkout-cod', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const res = await response.json();
+                if (res.success) {
+                    alert("Order Placed Successfully!\n\nYour Order ID: " + res.orderId + "\n\nThank you for shopping with Al Mubarak Leather!");
+                    cart = [];
+                    updateCart();
+                    toggleCart();
+                    document.getElementById('custName').value = '';
+                    document.getElementById('custEmail').value = '';
+                    document.getElementById('custPhone').value = '';
+                    document.getElementById('custAddress').value = '';
+                } else {
+                    alert("Error: " + (res.error || "Something went wrong. Please try again."));
+                }
+            } catch (e) {
+                alert("Connection error. Please check if the server is running.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Confirm Order (COD)";
+            }
+        }
+
+        // Initialize
+        init();
+    </script>
+</body>
+
+</html>

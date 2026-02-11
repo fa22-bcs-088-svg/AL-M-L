@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Mubarak Leather | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --leather-dark: #1a120b;
+            --leather-brown: #3c2a21;
+            --leather-tan: #d5c4a1;
+            --leather-camel: #c4a77d;
+            --leather-gold: #b78846;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0806;
+            color: #e8e0d5;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0806;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--leather-brown);
+            border-radius: 3px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(26, 18, 11, 0.9), rgba(15, 12, 8, 0.95));
+            border: 1px solid rgba(196, 167, 125, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(183, 136, 70, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .status-pending {
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .status-confirmed {
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        .status-shipped {
+            color: #a78bfa;
+            background: rgba(167, 139, 250, 0.1);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+        }
+
+        .status-delivered {
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+        }
+
+        .status-cancelled {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+        }
+
+        .order-row {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .order-row:hover {
+            background: rgba(196, 167, 125, 0.05);
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .tab-btn:hover {
+            color: var(--leather-camel);
+        }
+
+        .tab-btn.active {
+            color: var(--leather-gold);
+            border-bottom-color: var(--leather-gold);
+        }
+
+        select,
+        input {
+            background: rgba(26, 18, 11, 0.8) !important;
+            border: 1px solid rgba(196, 167, 125, 0.2) !important;
+            color: #e8e0d5 !important;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--leather-gold) !important;
+            outline: none;
+        }
+
+        .btn-leather {
+            background: linear-gradient(135deg, var(--leather-gold), #9a6f38);
+            color: #0a0806;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-leather:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(183, 136, 70, 0.25);
+        }
+
+        .btn-leather:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(196, 167, 125, 0.3);
+            color: var(--leather-camel);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: rgba(196, 167, 125, 0.1);
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .pulse-dot {
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <nav class="fixed top-0 w-full z-50 bg-[#0a0806]/95 backdrop-blur-md border-b border-[#c4a77d]/10 px-6 py-3">
+        <div class="max-w-[1400px] mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <a href="/" class="text-xl brand-font font-bold text-[#c4a77d] tracking-wide">AL MUBARAK</a>
+                <span
+                    class="text-[10px] uppercase tracking-widest text-[#a09080] border border-[#c4a77d]/20 px-3 py-1 rounded-full"
+                    id="role-badge">Admin</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-green-400 pulse-dot"></div>
+                    <span class="text-xs text-[#a09080]" id="user-display">admin</span>
+                </div>
+                <button onclick="logout()" class="btn-outline text-xs px-4 py-2 rounded-lg">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 pb-12 px-6">
+        <div class="max-w-[1400px] mx-auto">
+
+            <!-- Stats Row (admin only) -->
+            <div id="stats-section" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-8">
+                <div class="stat-card rounded-xl p-5">
+                    <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-1">Total Orders</p>
+                    <p class="text-2xl brand-font text-[#c4a77d]" id="stat-total">—</p>
+                </div>
+                <div class="stat-card rounded-xl p-5">
+                    <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-1">Pending</p>
+                    <p class="text-2xl brand-font text-yellow-400" id="stat-pending">—</p>
+                </div>
+                <div class="stat-card rounded-xl p-5">
+                    <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-1">Confirmed</p>
+                    <p class="text-2xl brand-font text-blue-400" id="stat-confirmed">—</p>
+                </div>
+                <div class="stat-card rounded-xl p-5">
+                    <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-1">Shipped</p>
+                    <p class="text-2xl brand-font text-purple-400" id="stat-shipped">—</p>
+                </div>
+                <div class="stat-card rounded-xl p-5">
+                    <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-1">Delivered</p>
+                    <p class="text-2xl brand-font text-green-400" id="stat-delivered">—</p>
+                </div>
+                <div class="stat-card rounded-xl p-5">
+                    <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-1">Total Revenue</p>
+                    <p class="text-2xl brand-font text-[#c4a77d]" id="stat-revenue">—</p>
+                </div>
+                <div class="stat-card rounded-xl p-5">
+                    <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-1">Today</p>
+                    <p class="text-2xl brand-font text-[#c4a77d]" id="stat-today">—</p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex gap-1 border-b border-[#c4a77d]/10 mb-6">
+                <button class="tab-btn active" onclick="switchTab('orders')">Orders</button>
+                <button class="tab-btn" onclick="switchTab('users')" id="users-tab-btn">Team</button>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders-tab">
+                <!-- Filters -->
+                <div class="flex flex-wrap items-center gap-3 mb-6">
+                    <select id="filter-status" onchange="renderOrders()" class="text-xs px-4 py-2 rounded-lg">
+                        <option value="ALL">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <input type="text" id="search-input" placeholder="Search by name, email, or order ID..."
+                        class="text-xs px-4 py-2 rounded-lg flex-1 min-w-[200px]" oninput="renderOrders()">
+                    <button onclick="refreshData()" class="btn-outline text-xs px-4 py-2 rounded-lg">⟳ Refresh</button>
+                </div>
+
+                <!-- Orders Table -->
+                <div class="overflow-x-auto rounded-xl border border-[#c4a77d]/10">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr
+                                class="border-b border-[#c4a77d]/10 text-[10px] uppercase tracking-widest text-[#a09080]">
+                                <th class="text-left p-4">Order ID</th>
+                                <th class="text-left p-4">Customer</th>
+                                <th class="text-left p-4">Items</th>
+                                <th class="text-left p-4">Total</th>
+                                <th class="text-left p-4">Status</th>
+                                <th class="text-left p-4">Date</th>
+                                <th class="text-left p-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody">
+                            <tr>
+                                <td colspan="7" class="text-center p-12 text-[#a09080]">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-[#a09080]/50 mt-3" id="orders-count"></p>
+            </div>
+
+            <!-- Users Tab (admin only) -->
+            <div id="users-tab" class="hidden">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Create User Form -->
+                    <div class="bg-[#0d0a07] border border-[#c4a77d]/10 rounded-xl p-6">
+                        <h3 class="text-xl brand-font mb-4">Create Account</h3>
+                        <div id="user-msg"></div>
+                        <div class="space-y-4">
+                            <input type="text" id="new-username" placeholder="Username"
+                                class="w-full p-3 text-sm rounded-lg">
+                            <input type="password" id="new-password" placeholder="Password (min 6 chars)"
+                                class="w-full p-3 text-sm rounded-lg">
+                            <select id="new-role" class="w-full p-3 text-sm rounded-lg">
+                                <option value="employee">Employee (Limited Access)</option>
+                                <option value="admin">Admin (Full Access)</option>
+                            </select>
+                            <button onclick="createUser()" class="btn-leather w-full py-3 text-xs rounded-lg">Create
+                                Account</button>
+                        </div>
+                    </div>
+
+                    <!-- Users List -->
+                    <div class="bg-[#0d0a07] border border-[#c4a77d]/10 rounded-xl p-6">
+                        <h3 class="text-xl brand-font mb-4">Team Members</h3>
+                        <div id="users-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Order Detail Modal -->
+    <div id="order-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0" onclick="closeOrderModal()"></div>
+        <div
+            class="bg-[#0d0a07] w-full max-w-2xl rounded-xl border border-[#c4a77d]/10 relative z-10 max-h-[90vh] overflow-y-auto fade-in">
+            <div class="p-6 border-b border-[#c4a77d]/10 flex justify-between items-start">
+                <div>
+                    <p class="text-xs text-[#a09080] uppercase tracking-widest mb-1">Order Details</p>
+                    <h2 class="text-xl brand-font" id="modal-order-id"></h2>
+                </div>
+                <button onclick="closeOrderModal()"
+                    class="p-2 hover:bg-[#c4a77d]/10 rounded-full transition text-xl">✕</button>
+            </div>
+            <div class="p-6" id="modal-order-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // ─── STATE ───────────────────────────────────────────────────────
+        let token = localStorage.getItem('alm_token');
+        let currentUser = JSON.parse(localStorage.getItem('alm_user') || '{}');
+        let allOrders = [];
+        let refreshInterval;
+
+        // ─── AUTH CHECK ──────────────────────────────────────────────────
+        if (!token) {
+            window.location.href = '/admin-login.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('alm_token');
+            localStorage.removeItem('alm_user');
+            window.location.href = '/admin-login.html';
+        }
+
+        function authHeaders() {
+            return {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            };
+        }
+
+        // Validate token on load
+        async function validateToken() {
+            try {
+                const res = await fetch('/api/admin/orders', { headers: authHeaders() });
+                if (res.status === 401 || res.status === 403) {
+                    logout();
+                    return false;
+                }
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        // ─── INIT ────────────────────────────────────────────────────────
+        async function init() {
+            const valid = await validateToken();
+            if (!valid) return;
+
+            // Set user display
+            document.getElementById('user-display').innerText = currentUser.username || 'user';
+            document.getElementById('role-badge').innerText = currentUser.role === 'admin' ? 'Admin' : 'Employee';
+
+            // Hide admin-only features for employees
+            if (currentUser.role !== 'admin') {
+                document.getElementById('stats-section').classList.add('hidden');
+                document.getElementById('users-tab-btn').classList.add('hidden');
+            }
+
+            await refreshData();
+
+            // Auto-refresh every 30 seconds
+            refreshInterval = setInterval(refreshData, 30000);
+        }
+
+        async function refreshData() {
+            await Promise.all([
+                loadOrders(),
+                currentUser.role === 'admin' ? loadStats() : Promise.resolve()
+            ]);
+        }
+
+        // ─── STATS ──────────────────────────────────────────────────────
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/admin/stats', { headers: authHeaders() });
+                if (!res.ok) return;
+                const stats = await res.json();
+
+                document.getElementById('stat-total').innerText = stats.totalOrders;
+                document.getElementById('stat-pending').innerText = stats.pendingOrders;
+                document.getElementById('stat-confirmed').innerText = stats.confirmedOrders;
+                document.getElementById('stat-shipped').innerText = stats.shippedOrders;
+                document.getElementById('stat-delivered').innerText = stats.deliveredOrders;
+                document.getElementById('stat-revenue').innerText = `$${stats.totalRevenue.toLocaleString()}`;
+                document.getElementById('stat-today').innerText = `$${stats.todayRevenue.toLocaleString()}`;
+            } catch (e) {
+                console.error('Stats error:', e);
+            }
+        }
+
+        // ─── ORDERS ─────────────────────────────────────────────────────
+        async function loadOrders() {
+            try {
+                const res = await fetch('/api/admin/orders', { headers: authHeaders() });
+                if (!res.ok) throw new Error();
+                allOrders = await res.json();
+                renderOrders();
+            } catch (e) {
+                document.getElementById('orders-tbody').innerHTML =
+                    '<tr><td colspan="7" class="text-center p-12 text-red-400">Failed to load orders.</td></tr>';
+            }
+        }
+
+        function renderOrders() {
+            const statusFilter = document.getElementById('filter-status').value;
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+
+            let filtered = allOrders;
+
+            if (statusFilter !== 'ALL') {
+                filtered = filtered.filter(o => o.status === statusFilter);
+            }
+
+            if (searchQuery) {
+                filtered = filtered.filter(o =>
+                    o.customerName.toLowerCase().includes(searchQuery) ||
+                    o.customerEmail.toLowerCase().includes(searchQuery) ||
+                    o._id.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            const tbody = document.getElementById('orders-tbody');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center p-12 text-[#a09080]">No orders found.</td></tr>';
+                document.getElementById('orders-count').innerText = '';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(order => {
+                const date = new Date(order.createdAt);
+                const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                const timeStr = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                const statusClass = `status-${order.status.toLowerCase()}`;
+                const itemCount = order.items.reduce((sum, i) => sum + (i.quantity || 1), 0);
+                const shortId = order._id.slice(-8).toUpperCase();
+
+                return `
+                    <tr class="order-row border-b border-[#c4a77d]/5" onclick="openOrderDetail('${order._id}')">
+                        <td class="p-4 font-mono text-xs text-[#c4a77d]">#${shortId}</td>
+                        <td class="p-4">
+                            <p class="font-medium text-sm">${order.customerName}</p>
+                            <p class="text-xs text-[#a09080]">${order.customerEmail}</p>
+                        </td>
+                        <td class="p-4 text-xs text-[#a09080]">${itemCount} item${itemCount > 1 ? 's' : ''}</td>
+                        <td class="p-4 brand-font text-[#c4a77d] text-lg">$${order.totalAmount}</td>
+                        <td class="p-4">
+                            <span class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full ${statusClass}">${order.status}</span>
+                        </td>
+                        <td class="p-4 text-xs text-[#a09080]">${dateStr}<br>${timeStr}</td>
+                        <td class="p-4">
+                            <button onclick="event.stopPropagation(); openOrderDetail('${order._id}')" 
+                                class="text-xs text-[#c4a77d] hover:underline">View</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('orders-count').innerText = `Showing ${filtered.length} of ${allOrders.length} orders`;
+        }
+
+        // ─── ORDER DETAIL MODAL ──────────────────────────────────────────
+        function openOrderDetail(orderId) {
+            const order = allOrders.find(o => o._id === orderId);
+            if (!order) return;
+
+            const shortId = order._id.slice(-8).toUpperCase();
+            document.getElementById('modal-order-id').innerText = `Order #${shortId}`;
+
+            const isAdmin = currentUser.role === 'admin';
+            const date = new Date(order.createdAt).toLocaleString();
+
+            const statusOptions = ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
+            const statusSelect = isAdmin ? `
+                <select id="modal-status" class="text-xs px-3 py-2 rounded-lg" onchange="updateOrderStatus('${order._id}', this.value)">
+                    ${statusOptions.map(s => `<option value="${s}" ${order.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+            ` : `<span class="text-xs uppercase tracking-widest px-3 py-1 rounded-full status-${order.status.toLowerCase()}">${order.status}</span>`;
+
+            const itemsHtml = order.items.map(item => `
+                <div class="flex items-center gap-4 py-3 border-b border-[#c4a77d]/5">
+                    <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover" onerror="this.style.display='none'">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">${item.name}</p>
+                        <p class="text-xs text-[#a09080]">Size: ${item.size || 'N/A'} • Qty: ${item.quantity || 1}</p>
+                    </div>
+                    <p class="brand-font text-[#c4a77d]">$${item.price}</p>
+                </div>
+            `).join('');
+
+            const deleteBtn = isAdmin ? `
+                <button onclick="deleteOrder('${order._id}')" class="text-xs text-red-400 hover:text-red-300 border border-red-400/30 px-4 py-2 rounded-lg hover:bg-red-400/10 transition mt-4">
+                    Delete Order
+                </button>
+            ` : '';
+
+            document.getElementById('modal-order-body').innerHTML = `
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-2">Customer</p>
+                        <p class="text-sm font-medium">${order.customerName}</p>
+                        <p class="text-xs text-[#a09080]">${order.customerEmail}</p>
+                        <p class="text-xs text-[#a09080]">${order.customerPhone}</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-2">Shipping Address</p>
+                        <p class="text-sm">${order.shippingAddress}</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-2">Status</p>
+                        ${statusSelect}
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-2">Payment</p>
+                        <p class="text-sm">${order.paymentMethod}</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-2">Date</p>
+                        <p class="text-sm">${date}</p>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <p class="text-[10px] uppercase tracking-widest text-[#a09080] mb-3">Items</p>
+                    ${itemsHtml}
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-[#c4a77d]/10">
+                    <span class="text-[#a09080]">Total</span>
+                    <span class="text-3xl brand-font text-[#c4a77d]">$${order.totalAmount}</span>
+                </div>
+                ${deleteBtn}
+            `;
+
+            document.getElementById('order-modal').classList.remove('hidden');
+            document.getElementById('order-modal').classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+            document.getElementById('order-modal').classList.remove('flex');
+        }
+
+        async function updateOrderStatus(orderId, newStatus) {
+            try {
+                const res = await fetch(`/api/admin/orders/${orderId}/status`, {
+                    method: 'PATCH',
+                    headers: authHeaders(),
+                    body: JSON.stringify({ status: newStatus })
+                });
+
+                if (res.ok) {
+                    // Update local data
+                    const order = allOrders.find(o => o._id === orderId);
+                    if (order) order.status = newStatus;
+                    renderOrders();
+                    if (currentUser.role === 'admin') loadStats();
+                }
+            } catch (e) {
+                alert('Failed to update status.');
+            }
+        }
+
+        async function deleteOrder(orderId) {
+            if (!confirm('Are you sure you want to delete this order? This cannot be undone.')) return;
+
+            try {
+                const res = await fetch(`/api/admin/orders/${orderId}`, {
+                    method: 'DELETE',
+                    headers: authHeaders()
+                });
+
+                if (res.ok) {
+                    closeOrderModal();
+                    allOrders = allOrders.filter(o => o._id !== orderId);
+                    renderOrders();
+                    if (currentUser.role === 'admin') loadStats();
+                }
+            } catch (e) {
+                alert('Failed to delete order.');
+            }
+        }
+
+        // ─── TABS ────────────────────────────────────────────────────────
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.getElementById('orders-tab').classList.toggle('hidden', tab !== 'orders');
+            document.getElementById('users-tab').classList.toggle('hidden', tab !== 'users');
+
+            if (tab === 'users') loadUsers();
+        }
+
+        // ─── USER MANAGEMENT ─────────────────────────────────────────────
+        async function loadUsers() {
+            try {
+                const res = await fetch('/api/auth/users', { headers: authHeaders() });
+                if (!res.ok) return;
+                const users = await res.json();
+
+                document.getElementById('users-list').innerHTML = users.map(u => `
+                    <div class="flex items-center justify-between p-4 rounded-lg border border-[#c4a77d]/10 bg-[#0a0806]">
+                        <div>
+                            <p class="text-sm font-medium">${u.username}</p>
+                            <p class="text-[10px] uppercase tracking-widest ${u.role === 'admin' ? 'text-[#c4a77d]' : 'text-[#a09080]'}">${u.role}</p>
+                        </div>
+                        ${u._id !== currentUser.id ? `
+                            <button onclick="deleteUser('${u._id}')" class="text-xs text-red-400/60 hover:text-red-400 transition">Remove</button>
+                        ` : '<span class="text-[10px] text-[#a09080]">You</span>'}
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.error('Users error:', e);
+            }
+        }
+
+        async function createUser() {
+            const username = document.getElementById('new-username').value.trim();
+            const password = document.getElementById('new-password').value;
+            const role = document.getElementById('new-role').value;
+
+            if (!username || !password) {
+                document.getElementById('user-msg').innerHTML = '<p class="text-red-400 text-xs mb-3">Username and password are required.</p>';
+                return;
+            }
+            if (password.length < 6) {
+                document.getElementById('user-msg').innerHTML = '<p class="text-red-400 text-xs mb-3">Password must be at least 6 characters.</p>';
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/auth/create-user', {
+                    method: 'POST',
+                    headers: authHeaders(),
+                    body: JSON.stringify({ username, password, role })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    document.getElementById('user-msg').innerHTML = `<p class="text-green-400 text-xs mb-3">${data.message}</p>`;
+                    document.getElementById('new-username').value = '';
+                    document.getElementById('new-password').value = '';
+                    loadUsers();
+                } else {
+                    document.getElementById('user-msg').innerHTML = `<p class="text-red-400 text-xs mb-3">${data.error}</p>`;
+                }
+            } catch (e) {
+                document.getElementById('user-msg').innerHTML = '<p class="text-red-400 text-xs mb-3">Connection error.</p>';
+            }
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('Remove this team member?')) return;
+            try {
+                const res = await fetch(`/api/auth/users/${userId}`, {
+                    method: 'DELETE',
+                    headers: authHeaders()
+                });
+                if (res.ok) loadUsers();
+            } catch (e) {
+                alert('Failed to delete user.');
+            }
+        }
+
+        // ─── KICK OFF ───────────────────────────────────────────────────
+        init();
+    </script>
+</body>
+
+</html>

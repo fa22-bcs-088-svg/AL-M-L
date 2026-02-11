@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Mubarak Leather | Admin Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --leather-dark: #1a120b;
+            --leather-brown: #3c2a21;
+            --leather-tan: #d5c4a1;
+            --leather-camel: #c4a77d;
+            --leather-gold: #b78846;
+            --leather-cream: #f5f0e8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0806;
+            color: #e8e0d5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        .brand-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        input {
+            background: rgba(26, 18, 11, 0.8) !important;
+            border: 1px solid rgba(196, 167, 125, 0.2) !important;
+            color: #e8e0d5 !important;
+        }
+
+        input:focus {
+            border-color: var(--leather-gold) !important;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(183, 136, 70, 0.1);
+        }
+
+        .btn-leather {
+            background: linear-gradient(135deg, var(--leather-gold), #9a6f38);
+            color: #0a0806;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-leather:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(183, 136, 70, 0.3);
+        }
+
+        .btn-leather:disabled {
+            opacity: 0.6;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .leather-texture {
+            background:
+                linear-gradient(135deg, rgba(26, 18, 11, 0.95) 0%, rgba(10, 8, 6, 0.98) 100%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .error-msg {
+            background: rgba(220, 38, 38, 0.15);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            color: #fca5a5;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .success-msg {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #86efac;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Decorative background elements -->
+    <div class="fixed top-20 left-10 w-48 h-48 rounded-full bg-[#b78846]/5 blur-3xl"></div>
+    <div class="fixed bottom-20 right-10 w-64 h-64 rounded-full bg-[#c4a77d]/5 blur-3xl"></div>
+
+    <div class="w-full max-w-md px-6 animate-in">
+        <!-- Logo -->
+        <div class="text-center mb-10">
+            <a href="/" class="text-3xl brand-font font-bold text-[#c4a77d] tracking-wide">AL MUBARAK</a>
+            <p class="text-[#a09080] text-xs uppercase tracking-[0.3em] mt-2">Administration Portal</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="leather-texture rounded-xl border border-[#c4a77d]/10 p-8">
+            <div id="error-container"></div>
+            <div id="success-container"></div>
+
+            <!-- Setup Form (shown only for first-time admin creation) -->
+            <div id="setup-form" class="hidden">
+                <h2 class="text-2xl brand-font mb-2">Welcome</h2>
+                <p class="text-sm text-[#a09080] mb-6">Create your admin account to get started.</p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-[#a09080] mb-2 block">Username</label>
+                        <input type="text" id="setup-username" placeholder="Choose a username"
+                            class="w-full p-4 text-sm rounded-lg">
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-[#a09080] mb-2 block">Password</label>
+                        <input type="password" id="setup-password" placeholder="Min. 6 characters"
+                            class="w-full p-4 text-sm rounded-lg">
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-[#a09080] mb-2 block">Confirm
+                            Password</label>
+                        <input type="password" id="setup-confirm" placeholder="Re-enter password"
+                            class="w-full p-4 text-sm rounded-lg">
+                    </div>
+                    <button onclick="handleSetup()" id="setup-btn"
+                        class="w-full btn-leather py-4 text-sm rounded-lg mt-2">
+                        Create Admin Account
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="hidden">
+                <h2 class="text-2xl brand-font mb-2">Admin Login</h2>
+                <p class="text-sm text-[#a09080] mb-6">Enter your credentials to access the dashboard.</p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-[#a09080] mb-2 block">Username</label>
+                        <input type="text" id="login-username" placeholder="Your username"
+                            class="w-full p-4 text-sm rounded-lg" onkeydown="if(event.key==='Enter') handleLogin()">
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-[#a09080] mb-2 block">Password</label>
+                        <input type="password" id="login-password" placeholder="Your password"
+                            class="w-full p-4 text-sm rounded-lg" onkeydown="if(event.key==='Enter') handleLogin()">
+                    </div>
+                    <button onclick="handleLogin()" id="login-btn"
+                        class="w-full btn-leather py-4 text-sm rounded-lg mt-2">
+                        Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-[#a09080]/50 text-xs mt-8">&copy; 2024 Al Mubarak Leather. Secure Access.</p>
+    </div>
+
+    <script>
+        // Check if already logged in
+        const existingToken = localStorage.getItem('alm_token');
+        if (existingToken) {
+            window.location.href = '/admin.html';
+        }
+
+        // Check if setup is needed
+        async function init() {
+            try {
+                const res = await fetch('/api/auth/check-setup');
+                const data = await res.json();
+
+                if (data.setupRequired) {
+                    document.getElementById('setup-form').classList.remove('hidden');
+                } else {
+                    document.getElementById('login-form').classList.remove('hidden');
+                }
+            } catch (e) {
+                showError('Cannot connect to server. Make sure it is running.');
+            }
+        }
+
+        function showError(msg) {
+            document.getElementById('error-container').innerHTML =
+                `<div class="error-msg">${msg}</div>`;
+        }
+
+        function showSuccess(msg) {
+            document.getElementById('success-container').innerHTML =
+                `<div class="success-msg">${msg}</div>`;
+        }
+
+        function clearMessages() {
+            document.getElementById('error-container').innerHTML = '';
+            document.getElementById('success-container').innerHTML = '';
+        }
+
+        async function handleSetup() {
+            clearMessages();
+            const username = document.getElementById('setup-username').value.trim();
+            const password = document.getElementById('setup-password').value;
+            const confirm = document.getElementById('setup-confirm').value;
+
+            if (!username || !password) {
+                return showError('Username and password are required.');
+            }
+            if (password.length < 6) {
+                return showError('Password must be at least 6 characters.');
+            }
+            if (password !== confirm) {
+                return showError('Passwords do not match.');
+            }
+
+            const btn = document.getElementById('setup-btn');
+            btn.disabled = true;
+            btn.innerText = 'CREATING...';
+
+            try {
+                const res = await fetch('/api/auth/setup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    showSuccess('Admin account created! Redirecting to login...');
+                    setTimeout(() => {
+                        document.getElementById('setup-form').classList.add('hidden');
+                        document.getElementById('login-form').classList.remove('hidden');
+                        clearMessages();
+                    }, 1500);
+                } else {
+                    showError(data.error);
+                }
+            } catch (e) {
+                showError('Connection error.');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Create Admin Account';
+            }
+        }
+
+        async function handleLogin() {
+            clearMessages();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!username || !password) {
+                return showError('Please enter username and password.');
+            }
+
+            const btn = document.getElementById('login-btn');
+            btn.disabled = true;
+            btn.innerText = 'SIGNING IN...';
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    localStorage.setItem('alm_token', data.token);
+                    localStorage.setItem('alm_user', JSON.stringify(data.user));
+                    showSuccess('Login successful! Redirecting...');
+                    setTimeout(() => {
+                        window.location.href = '/admin.html';
+                    }, 800);
+                } else {
+                    showError(data.error || 'Login failed.');
+                }
+            } catch (e) {
+                showError('Connection error. Is the server running?');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Sign In';
+            }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
